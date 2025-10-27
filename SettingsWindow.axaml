@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ZoneWatcher.SettingsWindow"
+        Width="400" Height="320"
+        Title="Paramètres SMTP"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="120"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Hôte SMTP:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="TxtHost" Margin="5"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Port:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="TxtPort" Margin="5"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Utilisateur:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Name="TxtUser" Margin="5"/>
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Mot de passe:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="3" Grid.Column="1" Name="TxtPass" PasswordChar="*" Margin="5"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Expéditeur:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="4" Grid.Column="1" Name="TxtFrom" Margin="5"/>
+
+        <StackPanel Grid.Row="6" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Name="BtnCancel" Content="Annuler" Width="100" Margin="0,0,10,0"/>
+            <Button Name="BtnSave" Content="Enregistrer" Width="100"/>
+        </StackPanel>
+    </Grid>
+</Window>

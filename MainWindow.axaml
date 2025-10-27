@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ZoneWatcher.MainWindow"
+        Title="ZoneWatcher" Width="540" Height="380">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="Options">
+        <MenuItem Header="Paramètres SMTP..." Click="OnSettings"/>
+      </MenuItem>
+      <MenuItem Header="Aide">
+        <MenuItem Header="Crédits..." Click="OnCredits"/>
+      </MenuItem>
+    </Menu>
+
+    <StackPanel Margin="12" Spacing="6">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Name="BtnSelect" Click="OnSelect">Sélectionner zone</Button>
+        <CheckBox Name="ChkZoneVisible" Content="Zone visible"/>
+        <ToggleButton Name="BtnRec" Content="Rec" Click="OnRecToggle"/>
+        <Rectangle Name="RecIndicator" Width="12" Height="12" Fill="Gray" IsVisible="False"/>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock VerticalAlignment="Center">Tolérance</TextBlock>
+        <Slider Name="SliderTolerance" Minimum="0" Maximum="255" Value="10" Width="260"/>
+        <TextBlock Name="TxtTolerance"/>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock VerticalAlignment="Center">Intervalle (ms)</TextBlock>
+        <Slider Name="SliderInterval" Minimum="200" Maximum="5000" Value="1000" Width="220"/>
+        <TextBlock Name="TxtInterval"/>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock VerticalAlignment="Center">Dossier de sortie</TextBlock>
+        <TextBox Name="TxtOutput" Width="300" IsReadOnly="True"/>
+        <Button Content="Parcourir" Click="OnBrowse"/>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <CheckBox Name="ChkSendEmail" Content="Envoyer" IsChecked="True"/>
+        <TextBox Name="TxtEmail" Width="200"/>
+        <TextBox Name="TxtSubject" Width="260"/>
+      </StackPanel>
+
+      <TextBlock Name="TxtStatus" Text="Etat : idle"/>
+      <TextBlock Name="TxtLast" Text="Dernière détection : -"/>
+    </StackPanel>
+  </DockPanel>
+</Window>

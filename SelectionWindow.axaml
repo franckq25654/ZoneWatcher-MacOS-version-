@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ZoneWatcher.SelectionWindow"
+        Title="Sélection de zone"
+        WindowStartupLocation="CenterScreen"
+        TransparencyLevelHint="Transparent"
+        Background="#80000000"
+        CanResize="False"
+        Width="800" Height="600">
+
+    <Canvas Name="SelectionCanvas" Background="Transparent">
+        <Border Name="SelectionRect"
+                BorderBrush="Lime"
+                BorderThickness="2"
+                Background="#4000FF00"
+                IsVisible="False"/>
+        <Button Name="BtnValidate" Content="Valider"
+                Width="100" Height="30"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Margin="0,0,10,10"/>
+    </Canvas>
+</Window>
